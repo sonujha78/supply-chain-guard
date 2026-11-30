@@ -1,0 +1,52 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install hadolint, trivy, syft
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sL -o "$HOME/.local/bin/hadolint" https://github.com/hadolint/hadolint/releases/latest/download/hadolint-linux-x86_64
+          chmod +x "$HOME/.local/bin/hadolint"
+          TV=$(curl -s https://api.github.com/repos/aquasecurity/trivy/releases/latest | jq -r .tag_name | sed 's/^v//')
+          curl -sL "https://github.com/aquasecurity/trivy/releases/download/v${TV}/trivy_${TV}_Linux-64bit.tar.gz" | tar -xz -C "$HOME/.local/bin" trivy
+          SV=$(curl -s https://api.github.com/repos/anchore/syft/releases/latest | jq -r .tag_name | sed 's/^v//')
+          curl -sL "https://github.com/anchore/syft/releases/download/v${SV}/syft_${SV}_linux_amd64.tar.gz" | tar -xz -C "$HOME/.local/bin" syft
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Lint Dockerfile (hadolint)
+        run: hadolint app/Dockerfile
+
+      - name: Trivy Dockerfile misconfig (fail on HIGH+)
+        run: trivy config --exit-code 1 --severity HIGH,CRITICAL app/
+
+      - name: Build image
+        run: docker build --provenance=false --sbom=false -t sg-demo:ci app/
+
+      - name: Trivy vulnerability scan (report)
+        run: |
+          mkdir -p out
+          trivy image --format json --output out/trivy-report.json sg-demo:ci
+          trivy image --severity HIGH,CRITICAL --ignore-unfixed sg-demo:ci || true
+
+      - name: Trivy gate (fail on fixable CRITICAL)
+        run: trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed sg-demo:ci
+
+      - name: SBOM (CycloneDX)
+        run: syft sg-demo:ci -o cyclonedx-json=out/sbom.cdx.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sg-demo-scan-and-sbom
+          path: out/
