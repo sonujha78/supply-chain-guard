@@ -1,0 +1,40 @@
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
+metadata:
+  name: sg-verify-signature
+spec:
+  validationActions: [__MODE__]
+  failurePolicy: Fail
+  webhookConfiguration:
+    timeoutSeconds: 15
+  evaluation:
+    background:
+      enabled: false
+  credentials:
+    allowInsecureRegistry: true
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values: [kube-system, kyverno, kube-public, kube-node-lease, local-path-storage]
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  matchImageReferences:
+    - glob: "localhost:24000/*"
+  attestors:
+    - name: sgkey
+      cosign:
+        key:
+          data: |
+            __PUBKEY__
+        ctlog:
+          insecureIgnoreTlog: true
+          insecureIgnoreSCT: true
+  validations:
+    - expression: >-
+        images.containers.map(image, verifyImageSignatures(image, [attestors.sgkey])).all(e, e > 0)
+      message: "sg-verify-signature: image has no valid signature from the sg project key"
