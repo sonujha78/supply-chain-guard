@@ -1,0 +1,16 @@
+# --- SECRETS: never commit ---
+keys/*
+!keys/cosign.pub
+!keys/.gitkeep
+*.key
+cosign.key
+.env
+*.pem
+
+# --- local caches / junk ---
+.cache/
+*.tmp
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
