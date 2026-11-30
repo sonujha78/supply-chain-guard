@@ -1,4 +1,4 @@
-FROM python:3.13-slim-bookworm
+FROM python:3.8.0-slim-buster
 
 ARG APP_VERSION=1.0.0
 ENV APP_VERSION=${APP_VERSION} \
