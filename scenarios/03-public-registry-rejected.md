@@ -6,6 +6,6 @@
 
 **Expected:** Rejected. Message names policy sg-allowed-registry
 
-**Actual:** _(drill ke baad bharenge)_
+**Actual:** nginx:1.27 denied by sg-allowed-registry: only images from localhost:24000 are allowed.
 
-**Status:** PENDING
+**Status:** PASS

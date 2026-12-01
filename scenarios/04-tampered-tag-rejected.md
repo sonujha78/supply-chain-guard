@@ -6,6 +6,6 @@
 
 **Expected:** Rejected. New digest has no valid signature (sg-verify-signature)
 
-**Actual:** _(drill ke baad bharenge)_
+**Actual:** Tag sg-demo:1.0.0 overwritten: digest 6bdbd769... -> 513d5083.... Deploy by tag denied by sg-verify-signature ('no signatures found'). Tag restored afterwards.
 
-**Status:** PENDING
+**Status:** PASS

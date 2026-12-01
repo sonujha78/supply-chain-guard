@@ -1,0 +1,2 @@
+### S3: nginx from docker.io, dev (expect DENIED by sg-allowed-registry)
+Error from server: error when creating "STDIN": admission webhook "vpol.validate.kyverno.svc-fail-c5c27f45" denied the request: Policy sg-allowed-registry failed: sg-allowed-registry: only images from localhost:24000 (sg-registry) are allowed

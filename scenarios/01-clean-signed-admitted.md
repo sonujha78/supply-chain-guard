@@ -6,6 +6,6 @@
 
 **Expected:** Admitted, Pod Running
 
-**Actual:** _(drill ke baad bharenge)_
+**Actual:** Signed + SBOM-attested image deployed to prod by digest (sg-demo@sha256:6bdbd769...). Admitted, Pod 1/1 Running.
 
-**Status:** PENDING
+**Status:** PASS

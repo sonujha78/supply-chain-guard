@@ -6,6 +6,6 @@
 
 **Expected:** Rejected. Message names policy sg-verify-signature (no matching signatures)
 
-**Actual:** _(drill ke baad bharenge)_
+**Actual:** Dev: denied by sg-verify-signature ('no signatures found'). Prod: also denied, but first message came from sg-require-sbom ('no matching attestations'), because several policies fire on one request and the API returns one message.
 
-**Status:** PENDING
+**Status:** PASS

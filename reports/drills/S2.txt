@@ -1,0 +1,2 @@
+### S2: unsigned image, prod (expect DENIED by sg-verify-signature)
+Error from server: error when creating "STDIN": admission webhook "ivpol.validate.kyverno.svc-fail-finegrained-sg-require-sbom" denied the request: Policy sg-require-sbom failed: sg-require-sbom: prod images must carry a signed CycloneDX SBOM attestation; verification details: image "localhost:24000/sg-unsigned@sha256:7523b9caf8ee58a35e307d0739d7497753c85ebd4656e15c8c0a0d942a85db60", attestor "sgkey", attestation "sbom": failed to verify cosign signatures: no matching attestations: 

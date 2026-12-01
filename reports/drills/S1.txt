@@ -1,0 +1,5 @@
+### S1: signed + SBOM image, prod, by digest (expect ADMITTED, Running)
+pod/s1-clean created
+pod/s1-clean condition met
+NAME       READY   STATUS    RESTARTS   AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+s1-clean   1/1     Running   0          3s    10.244.1.13   sg-cluster-worker   <none>           <none>

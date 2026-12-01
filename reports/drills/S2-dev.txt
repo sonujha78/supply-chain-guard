@@ -1,0 +1,2 @@
+### S2 (dev): unsigned image, dev (expect DENIED by sg-verify-signature)
+Error from server: error when creating "STDIN": admission webhook "ivpol.validate.kyverno.svc-fail-finegrained-sg-verify-signature" denied the request: Policy sg-verify-signature failed: sg-verify-signature: image has no valid signature from the sg project key; verification details: image "localhost:24000/sg-unsigned@sha256:7523b9caf8ee58a35e307d0739d7497753c85ebd4656e15c8c0a0d942a85db60", attestor "sgkey": failed to verify cosign signatures: no signatures found

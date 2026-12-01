@@ -1,0 +1,4 @@
+### S4: tag 1.0.0 overwritten, deployed BY TAG in dev (expect DENIED by sg-verify-signature)
+original digest: sha256:6bdbd76967ad0f16fc11a24bbccc444bf28a6a5df85b23b614ff5ace6f94b79b
+tampered digest: sha256:513d5083b043ca35f4b344622e94f17ec1bc21b1bd9de8f85d81846453860646
+Error from server: error when creating "STDIN": admission webhook "ivpol.validate.kyverno.svc-fail-finegrained-sg-verify-signature" denied the request: Policy sg-verify-signature failed: sg-verify-signature: image has no valid signature from the sg project key; verification details: image "localhost:24000/sg-demo:1.0.0", attestor "sgkey": failed to verify cosign signatures: no signatures found

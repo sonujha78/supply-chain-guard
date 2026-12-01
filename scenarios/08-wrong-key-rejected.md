@@ -6,6 +6,6 @@
 
 **Expected:** Rejected. Signature does not match our public key (sg-verify-signature)
 
-**Actual:** _(drill ke baad bharenge)_
+**Actual:** Image signed with attacker key denied by sg-verify-signature: 'accepted signatures do not match threshold, Found: 0, Expected 1'.
 
-**Status:** PENDING
+**Status:** PASS
