@@ -1,0 +1,6 @@
+### S7: same signed image referenced BY TAG
+-- prod + tag (expect DENIED by sg-require-digest):
+Error from server: error when creating "STDIN": admission webhook "vpol.validate.kyverno.svc-fail-bb50e587" denied the request: Policy sg-require-digest failed: sg-require-digest: in prod, images must be referenced by digest (@sha256:...), not by tag
+-- dev + tag (expect ADMITTED):
+pod/s7-dev-tag created
+pod/s7-dev-tag condition met

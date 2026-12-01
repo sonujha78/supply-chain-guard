@@ -6,6 +6,6 @@
 
 **Expected:** prod: rejected by sg-require-digest. dev: admitted
 
-**Actual:** _(drill ke baad bharenge)_
+**Actual:** Real apply (not dry-run). prod + signed image by TAG (sg-demo:1.0.0): denied by sg-require-digest ('in prod, images must be referenced by digest'). dev + same tag: admitted, Pod Ready. Bug found on the way: sg-verify-signature mutated tags into tag@digest by default (mutateDigest), which silently bypassed sg-require-digest; fixed with validationConfigurations.mutateDigest=false.
 
-**Status:** PENDING
+**Status:** PASS
