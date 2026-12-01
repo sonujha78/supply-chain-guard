@@ -1,0 +1,20 @@
+### S10 (run 2): Kyverno down, with proof
+pod/s10-running created
+-- admission pods now:
+No resources found in kyverno namespace.
+-- endpoints of kyverno-svc:
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME          ENDPOINTS   AGE
+kyverno-svc   <none>      16h
+-- UNSIGNED pod during outage (expect REJECTED if fail-closed):
+pod/s10-bad created
+-- SIGNED pod during outage:
+pod/s10-good created
+-- running pod:
+NAME          READY   STATUS    RESTARTS   AGE
+s10-running   1/1     Running   0          15s
+pod "s10-bad" deleted from dev namespace
+pod "s10-good" deleted from dev namespace
+pod "s10-running" deleted from prod namespace
+-- after recovery, UNSIGNED again (expect DENIED):
+Error from server: error when creating "STDIN": admission webhook "ivpol.validate.kyverno.svc-fail-finegrained-sg-verify-signature" denied the request: Policy sg-verify-signature failed: sg-verify-sig

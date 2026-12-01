@@ -1,0 +1,14 @@
+### S10 (run 3): crash-style outage, webhook config kept
+-- webhook entries for pods BEFORE:
+4
+-- endpoints:
+NAME          ENDPOINTS   AGE
+kyverno-svc   <none>      16h
+-- webhook entries for pods DURING:
+4
+-- UNSIGNED pod during crash-style outage (expect REJECTED):
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "ivpol.validate.kyverno.svc-fail-finegrained-sg-verify-signature": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/ivpol/validate/sg-verify-signature?timeout=15s": dial t
+-- after restore, UNSIGNED (expect DENIED by signature):
+Error from server: error when creating "STDIN": admission webhook "ivpol.validate.kyverno.svc-fail-finegrained-sg-verify-signature" denied the request: Policy sg-verify-signature failed: sg-verify-sig
+NAME          ENDPOINTS          AGE
+kyverno-svc   10.244.1.21:9443   16h

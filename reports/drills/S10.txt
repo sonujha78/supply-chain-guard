@@ -1,0 +1,20 @@
+### S10: Kyverno admission controller down
+-- 1. baseline: running pod before outage
+pod/s10-running created
+pod/s10-running condition met
+-- 2. scale admission controller to 0
+deployment.apps/kyverno-admission-controller scaled
+-- 3. new pod during outage (expect REJECTED, fail-closed)
+pod/s10-new created
+-- 4. running pod still there (expect Running)
+NAME          READY   STATUS    RESTARTS   AGE
+s10-running   1/1     Running   0          18s
+-- 5. scale back to 1, wait for recovery
+deployment.apps/kyverno-admission-controller scaled
+Waiting for deployment "kyverno-admission-controller" rollout to finish: 0 of 1 updated replicas are available...
+deployment "kyverno-admission-controller" successfully rolled out
+-- 6. new pod after recovery (expect ADMITTED)
+pod/s10-new unchanged
+pod/s10-new condition met
+pod "s10-running" deleted from prod namespace
+pod "s10-new" deleted from prod namespace
