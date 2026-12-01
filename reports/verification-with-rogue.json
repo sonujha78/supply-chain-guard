@@ -1,0 +1,34 @@
+[
+  {
+    "namespace": "dev",
+    "pod": "sg-demo-dev",
+    "image": "localhost:24000/sg-demo",
+    "digest": "sha256:6bdbd76967ad0f16fc11a24bbccc444bf28a6a5df85b23b614ff5ace6f94b79b",
+    "signed": true,
+    "sbom": true
+  },
+  {
+    "namespace": "dev",
+    "pod": "sg-rogue-nginx",
+    "image": "nginx",
+    "digest": "sha256:6784fb0834aa7dbbe12e3d7471e69c290df3e6ba810dc38b34ae33d3c1c05f7d",
+    "signed": false,
+    "sbom": false
+  },
+  {
+    "namespace": "dev",
+    "pod": "sg-rogue-unsigned",
+    "image": "localhost:24000/sg-unsigned",
+    "digest": "sha256:7523b9caf8ee58a35e307d0739d7497753c85ebd4656e15c8c0a0d942a85db60",
+    "signed": false,
+    "sbom": false
+  },
+  {
+    "namespace": "prod",
+    "pod": "sg-demo-prod",
+    "image": "localhost:24000/sg-demo",
+    "digest": "sha256:6bdbd76967ad0f16fc11a24bbccc444bf28a6a5df85b23b614ff5ace6f94b79b",
+    "signed": true,
+    "sbom": true
+  }
+]
